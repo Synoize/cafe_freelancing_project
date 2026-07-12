@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parties &amp; Celebrations — Swadam Cafe</title>
+<meta name="description" content="Book Swadam Cafe's back room for birthdays, anniversaries and corporate events. Packages, gallery and booking form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: { espresso:'#2E1B12','espresso-light':'#4A3122', cream:'#FBF2E3', paper:'#F5E7CE', gold:'#E2A63B', plum:'#7C2248', sage:'#6E8058', ink:'#241611' },
+      fontFamily: { display:['Fraunces','serif'], sans:['Manrope','sans-serif'], mono:['"Space Mono"','monospace'] }
+    }}
+  }
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-cream text-ink antialiased page-fade-in">
+
+<div id="mobile-overlay"></div>
+
+<!-- ============ NAV ============ -->
+<header class="sticky top-0 z-50 bg-cream/95 backdrop-blur border-b border-espresso/10">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-20">
+    <a href="index.html" class="flex items-center gap-2">
+      <span class="relative w-9 h-9 rounded-full border-2 border-espresso flex items-center justify-center">
+        <span class="w-2 h-2 rounded-full bg-plum"></span>
+      </span>
+      <span class="font-display text-2xl tracking-tight text-espresso">Swadam Cafe</span>
+    </a>
+    <nav class="desktop-nav hidden lg:flex items-center gap-9 font-mono text-xs uppercase tracking-widest text-espresso">
+      <a data-nav="index.html" href="index.html" class="nav-link">Home</a>
+      <a data-nav="menu.html" href="menu.html" class="nav-link">Menu</a>
+      <a data-nav="party.html" href="party.html" class="nav-link active">Parties</a>
+      <a data-nav="about.html" href="about.html" class="nav-link">About</a>
+      <a data-nav="contact.html" href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <div class="desktop-cta hidden lg:block">
+      <a href="#book" class="font-mono text-xs uppercase tracking-widest bg-plum text-cream px-5 py-3 rounded-full hover:bg-espresso transition-colors">Book a Party</a>
+    </div>
+    <button id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden text-espresso w-11 h-11 flex items-center justify-center rounded-full border border-espresso/20 hover:bg-espresso/5 transition-colors">
+      <svg class="icon-open w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg class="icon-close w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="mobile-menu">
+  <div class="mobile-menu-header">
+    <span class="font-display text-xl text-espresso">Swadam Cafe</span>
+    <button class="mobile-menu-close" id="mobile-close" aria-label="Close menu">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="party.html">Parties</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="#book" class="mobile-cta">Book a Party</a>
+  </nav>
+  <div class="mobile-rating">
+    <div class="rating-label">Delivery Rating</div>
+    <div class="rating-value">4.2</div>
+    <div class="rating-count">138 ratings</div>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="relative bg-plum text-cream py-24 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10">
+    <div class="reveal">
+      <span class="font-mono text-xs uppercase tracking-[0.3em] text-cream/70">The Back Room</span>
+      <h1 class="font-display text-5xl sm:text-6xl mt-3 leading-tight">Your party, <span class="italic text-gold">catered by</span> the cafe you already love.</h1>
+      <p class="mt-6 text-cream/80 max-w-md">Seats 40, comes with string lights and a sound system, and pairs with a platter menu pulled straight from our kitchen at Swadam Cafe. You bring the guest list — we handle the rest.</p>
+      <a href="#book" class="inline-block mt-8 font-mono text-xs uppercase tracking-widest bg-gold text-espresso px-7 py-4 rounded-full hover:bg-cream transition-colors">Check a Date</a>
+    </div>
+    <div class="reveal rounded-[2rem] overflow-hidden shadow-2xl -rotate-2">
+      <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1000&q=80" alt="Party table at Swadam Cafe" class="w-full h-[420px] object-cover">
+    </div>
+  </div>
+</section>
+<span class="tear bg-cream block"></span>
+
+<!-- ============ PACKAGES ============ -->
+<section class="py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <span class="font-mono text-xs uppercase tracking-[0.3em] text-plum">Pick a Package</span>
+      <h2 class="font-display text-4xl mt-3">Three ways to gather</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-10 pt-4">
+      <div class="ticket-v reveal bg-paper rounded-2xl px-8 py-10 shadow-sm hover:shadow-xl transition-shadow" style="--punch:#FBF2E3">
+        <span class="font-mono text-[10px] uppercase tracking-widest text-sage">Up to 15 Guests</span>
+        <h3 class="font-display text-3xl mt-2">The Gathering</h3>
+        <p class="font-mono text-3xl text-plum mt-4">&#8377;2,500</p>
+        <ul class="mt-6 space-y-3 text-sm text-ink/70">
+          <li class="flex gap-2"><span class="text-gold">&#10003;</span> 2-hour room reservation</li>
+          <li class="flex gap-2"><span class="text-gold">&#10003;</span> Waffle &amp; shake platter</li>
+          <li class="flex gap-2"><span class="text-gold">&#10003;</span> Coffee &amp; tea service</li>
+          <li class="flex gap-2"><span class="text-gold">&#10003;</span> Table settings &amp; decor</li>
+        </ul>
+        <a href="#book" class="block text-center mt-8 font-mono text-xs uppercase tracking-widest border border-espresso/30 rounded-full py-3 hover:bg-espresso hover:text-cream transition-colors">Select</a>
+      </div>
+      <div class="ticket-v reveal bg-espresso text-cream rounded-2xl px-8 py-10 shadow-xl scale-[1.03]" style="--punch:#2E1B12">
+        <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Up to 40 Guests · Most Booked</span>
+        <h3 class="font-display text-3xl mt-2">The Celebration</h3>
+        <p class="font-mono text-3xl text-gold mt-4">&#8377;5,500</p>
+        <ul class="mt-6 space-y-3 text-sm text-cream/80">
+          <li class="flex gap-2"><span class="text-gold">&#10003;</span> 3-hour full-room reservation</li>
+          <li class="flex gap-2"><span class="text-gold">&#10003;</span> Pizza, North Indian &amp; shake platters</li>
+          <li class="flex gap-2"><span class="text-gold">&#10003;</span> Shake or beverage bar</li>
+          <li class="flex gap-2"><span class="text-gold">&#10003;</span> Custom celebration cake</li>
+          <li class="flex gap-2"><span class="text-gold">&#10003;</span> Dedicated day-of host</li>
+        </ul>
+        <a href="#book" class="block text-center mt-8 font-mono text-xs uppercase tracking-widest bg-gold text-espresso rounded-full py-3 hover:bg-cream transition-colors">Select</a>
+      </div>
+      <div class="ticket-v reveal bg-paper rounded-2xl px-8 py-10 shadow-sm hover:shadow-xl transition-shadow" style="--punch:#FBF2E3">
+        <span class="font-mono text-[10px] uppercase tracking-widest text-sage">Up to 30 Guests</span>
+        <h3 class="font-display text-3xl mt-2">The Offsite</h3>
+        <p class="font-mono text-3xl text-plum mt-4">&#8377;4,000</p>
+        <ul class="mt-6 space-y-3 text-sm text-ink/70">
+          <li class="flex gap-2"><span class="text-gold">&#10003;</span> Half-day room reservation</li>
+          <li class="flex gap-2"><span class="text-gold">&#10003;</span> Working lunch platters</li>
+          <li class="flex gap-2"><span class="text-gold">&#10003;</span> Unlimited coffee &amp; tea</li>
+          <li class="flex gap-2"><span class="text-gold">&#10003;</span> Wifi &amp; projector setup</li>
+        </ul>
+        <a href="#book" class="block text-center mt-8 font-mono text-xs uppercase tracking-widest border border-espresso/30 rounded-full py-3 hover:bg-espresso hover:text-cream transition-colors">Select</a>
+      </div>
+    </div>
+    <p class="text-center text-ink/50 text-xs font-mono mt-10 reveal">All packages can be customized — allergies, themes and add-on platters welcome.</p>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="bg-paper py-24 relative">
+  <span class="tear-up bg-cream block absolute -top-[1px] left-0 right-0"></span>
+  <div class="max-w-6xl mx-auto px-6 pt-8">
+    <div class="text-center mb-14 reveal">
+      <span class="font-mono text-xs uppercase tracking-[0.3em] text-sage">Past Celebrations</span>
+      <h2 class="font-display text-4xl mt-3">From our back room</h2>
+      <p class="text-ink/60 mt-3 max-w-md mx-auto text-sm">Birthdays, anniversaries, team gatherings — real moments from real celebrations at Swadam Cafe.</p>
+    </div>
+
+    <div class="masonry reveal">
+
+      <div class="masonry-item">
+        <img src="https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=800&q=80" alt="Birthday celebration with cake and friends">
+        <div class="masonry-overlay"></div>
+        <div class="masonry-caption">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Birthday Bash</span>
+          <p class="text-cream text-sm mt-1">Celebrating with cake, shakes and a room full of friends.</p>
+        </div>
+      </div>
+
+      <div class="masonry-item">
+        <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80" alt="Balloons and party decorations in warm lighting">
+        <div class="masonry-overlay"></div>
+        <div class="masonry-caption">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Decorations</span>
+          <p class="text-cream text-xs mt-1">Balloons, banners &amp; warm lighting — we set it all up.</p>
+        </div>
+      </div>
+
+      <div class="masonry-item">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="Gourmet food platter spread for party guests">
+        <div class="masonry-overlay"></div>
+        <div class="masonry-caption">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Platter Spread</span>
+          <p class="text-cream text-xs mt-1">Pizza, starters &amp; continental — served family style.</p>
+        </div>
+      </div>
+
+      <div class="masonry-item">
+        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" alt="Festive celebration with confetti and lights">
+        <div class="masonry-overlay"></div>
+        <div class="masonry-caption">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-gold">New Year Bash</span>
+          <p class="text-cream text-xs mt-1">A full-room celebration with food, music &amp; 35 happy guests.</p>
+        </div>
+      </div>
+
+      <div class="masonry-item">
+        <img src="https://images.unsplash.com/photo-1529543544282-ea99407407c1?auto=format&fit=crop&w=800&q=80" alt="Friends raising glasses at celebration">
+        <div class="masonry-overlay"></div>
+        <div class="masonry-caption">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Cheers!</span>
+          <p class="text-cream text-xs mt-1">Anniversary dinner for 20 guests.</p>
+        </div>
+      </div>
+
+      <div class="masonry-item">
+        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=800&q=80" alt="Beautifully decorated celebration cake">
+        <div class="masonry-overlay"></div>
+        <div class="masonry-caption">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Custom Cakes</span>
+          <p class="text-cream text-xs mt-1">Made to order for your celebration.</p>
+        </div>
+      </div>
+
+      <div class="masonry-item">
+        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80" alt="Warm cafe party room with string lights">
+        <div class="masonry-overlay"></div>
+        <div class="masonry-caption">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-gold">The Room</span>
+          <p class="text-cream text-xs mt-1">String lights, music &amp; space for 40.</p>
+        </div>
+      </div>
+
+      <div class="masonry-item">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" alt="Delicious food spread on table">
+        <div class="masonry-overlay"></div>
+        <div class="masonry-caption">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Food &amp; Fun</span>
+          <p class="text-cream text-xs mt-1">North Indian, pizza &amp; shakes for all.</p>
+        </div>
+      </div>
+
+      <div class="masonry-item">
+        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80" alt="Party table with balloons and confetti">
+        <div class="masonry-overlay"></div>
+        <div class="masonry-caption">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Party Vibes</span>
+          <p class="text-cream text-xs mt-1">Every detail handled, every guest smiling.</p>
+        </div>
+      </div>
+
+      <div class="masonry-item">
+        <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=800&q=80" alt="Friends laughing together at cafe">
+        <div class="masonry-overlay"></div>
+        <div class="masonry-caption">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Good Times</span>
+          <p class="text-cream text-xs mt-1">Laughter, food and memories that last.</p>
+        </div>
+      </div>
+
+      <div class="masonry-item">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" alt="Fresh healthy platter for party">
+        <div class="masonry-overlay"></div>
+        <div class="masonry-caption">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Fresh &amp; Healthy</span>
+          <p class="text-cream text-xs mt-1">Salads and bowls for the health-conscious.</p>
+        </div>
+      </div>
+
+      <div class="masonry-item">
+        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=800&q=80" alt="Stack of pancakes and waffles for brunch">
+        <div class="masonry-overlay"></div>
+        <div class="masonry-caption">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Brunch Party</span>
+          <p class="text-cream text-xs mt-1">Waffles, pancakes &amp; fresh fruit platters.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ BOOKING FORM ============ -->
+<section id="book" class="py-24 scroll-mt-20">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center mb-12 reveal">
+      <span class="font-mono text-xs uppercase tracking-[0.3em] text-plum">Reserve the Room</span>
+      <h2 class="font-display text-4xl mt-3">Tell us about your celebration</h2>
+      <p class="text-ink/60 mt-3">We reply within one business day with availability and a custom quote.</p>
+    </div>
+
+    <div class="relative reveal">
+      <form data-validate class="ticket punch-cream px-8 sm:px-14 py-10 grid sm:grid-cols-2 gap-6">
+        <div class="sm:col-span-1">
+          <label for="name" class="font-mono text-xs uppercase tracking-widest">Full Name</label>
+          <input id="name" name="name" type="text" required class="mt-2 w-full rounded-lg border border-espresso/25 bg-cream px-4 py-3 focus:outline-none">
+          <p class="field-error hidden text-plum text-xs mt-1 font-mono">Please enter your name.</p>
+        </div>
+        <div class="sm:col-span-1">
+          <label for="email" class="font-mono text-xs uppercase tracking-widest">Phone</label>
+          <input id="email" name="phone" type="tel" required class="mt-2 w-full rounded-lg border border-espresso/25 bg-cream px-4 py-3 focus:outline-none">
+          <p class="field-error hidden text-plum text-xs mt-1 font-mono">Please enter your phone number.</p>
+        </div>
+        <div class="sm:col-span-1">
+          <label for="date" class="font-mono text-xs uppercase tracking-widest">Preferred Date</label>
+          <input id="date" name="date" type="date" required class="mt-2 w-full rounded-lg border border-espresso/25 bg-cream px-4 py-3 focus:outline-none">
+          <p class="field-error hidden text-plum text-xs mt-1 font-mono">Please choose a date.</p>
+        </div>
+        <div class="sm:col-span-1">
+          <label for="guests" class="font-mono text-xs uppercase tracking-widest">Guest Count</label>
+          <input id="guests" name="guests" type="number" min="1" required class="mt-2 w-full rounded-lg border border-espresso/25 bg-cream px-4 py-3 focus:outline-none">
+          <p class="field-error hidden text-plum text-xs mt-1 font-mono">Please enter a guest count.</p>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="package" class="font-mono text-xs uppercase tracking-widest">Package</label>
+          <select id="package" name="package" required class="mt-2 w-full rounded-lg border border-espresso/25 bg-cream px-4 py-3 focus:outline-none">
+            <option value="">Choose a package...</option>
+            <option>The Gathering — &#8377;2,500</option>
+            <option>The Celebration — &#8377;5,500</option>
+            <option>The Offsite — &#8377;4,000</option>
+            <option>Not sure yet</option>
+          </select>
+          <p class="field-error hidden text-plum text-xs mt-1 font-mono">Please choose a package.</p>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="notes" class="font-mono text-xs uppercase tracking-widest">Tell us about the occasion</label>
+          <textarea id="notes" name="notes" rows="4" required class="mt-2 w-full rounded-lg border border-espresso/25 bg-cream px-4 py-3 focus:outline-none"></textarea>
+          <p class="field-error hidden text-plum text-xs mt-1 font-mono">Please share a few details.</p>
+        </div>
+        <div class="sm:col-span-2 text-center mt-2">
+          <button type="submit" class="font-mono text-xs uppercase tracking-widest bg-plum text-cream px-9 py-4 rounded-full hover:bg-espresso transition-colors">Submit Inquiry</button>
+        </div>
+      </form>
+      <div data-form-success class="hidden ticket punch-cream px-8 sm:px-14 py-16 text-center">
+        <p class="font-mono text-xs uppercase tracking-widest text-sage">Inquiry Received</p>
+        <h3 class="font-display text-3xl mt-3">Thank you — we'll be in touch soon.</h3>
+        <p class="text-ink/60 mt-3">We'll reach out on your phone number with availability and a custom quote.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="bg-paper py-24 relative">
+  <span class="tear-up bg-cream block absolute -top-[1px] left-0 right-0"></span>
+  <div class="max-w-3xl mx-auto px-6 pt-8">
+    <div class="text-center mb-12 reveal">
+      <span class="font-mono text-xs uppercase tracking-[0.3em] text-plum">Good to Know</span>
+      <h2 class="font-display text-4xl mt-3">Party FAQ</h2>
+    </div>
+    <div data-accordion-group class="divide-y divide-espresso/15 reveal">
+      <div>
+        <button class="accordion-btn w-full flex items-center justify-between py-5 text-left" aria-expanded="false">
+          <span class="font-display text-xl">How far in advance should I book?</span>
+          <svg class="chevron w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="accordion-panel"><div class="pb-5 text-ink/65 text-sm leading-relaxed">We recommend booking 2-3 weeks out for weekend slots, and at least 48 hours' notice for weekday bookings so the kitchen can plan platters accordingly.</div></div>
+      </div>
+      <div>
+        <button class="accordion-btn w-full flex items-center justify-between py-5 text-left" aria-expanded="false">
+          <span class="font-display text-xl">Can we bring our own decorations?</span>
+          <svg class="chevron w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="accordion-panel"><div class="pb-5 text-ink/65 text-sm leading-relaxed">Absolutely — balloons, banners and table decor are welcome. We ask that you skip confetti and open flames, and our team is happy to help with setup and takedown.</div></div>
+      </div>
+      <div>
+        <button class="accordion-btn w-full flex items-center justify-between py-5 text-left" aria-expanded="false">
+          <span class="font-display text-xl">Do you accommodate dietary needs?</span>
+          <svg class="chevron w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="accordion-panel"><div class="pb-5 text-ink/65 text-sm leading-relaxed">Every platter menu can be adapted for vegetarian, vegan, and Jain guests. Just note any restrictions in your booking form.</div></div>
+      </div>
+      <div>
+        <button class="accordion-btn w-full flex items-center justify-between py-5 text-left" aria-expanded="false">
+          <span class="font-display text-xl">What's the deposit policy?</span>
+          <svg class="chevron w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="accordion-panel"><div class="pb-5 text-ink/65 text-sm leading-relaxed">A 30% deposit confirms your date and is fully refundable up to 7 days before your event. The remaining balance is due on the day of your celebration.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-espresso text-cream pt-20 pb-8">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12">
+    <div>
+      <span class="font-display text-2xl">Swadam Cafe</span>
+      <p class="text-cream/60 text-sm mt-4 leading-relaxed">Shake, Continental, Beverages, Pizza, Fast Food, North Indian &amp; Waffle — Janjgir's favorite since day one.</p>
+      <div class="flex gap-3 mt-6">
+        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full border border-cream/30 flex items-center justify-center hover:border-gold hover:text-gold transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+        <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full border border-cream/30 flex items-center justify-center hover:border-gold hover:text-gold transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385h-3.047v-3.47h3.047v-2.642c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953h-1.514c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385c5.737-.9 10.125-5.864 10.125-11.854z"/></svg></a>
+        <a href="#" aria-label="WhatsApp" class="w-9 h-9 rounded-full border border-cream/30 flex items-center justify-center hover:border-gold hover:text-gold transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <p class="font-mono text-xs uppercase tracking-widest text-gold mb-4">Explore</p>
+      <ul class="space-y-2 text-sm text-cream/70">
+        <li><a href="menu.html" class="hover:text-cream">Menu</a></li>
+        <li><a href="party.html" class="hover:text-cream">Party Booking</a></li>
+        <li><a href="about.html" class="hover:text-cream">Our Story</a></li>
+        <li><a href="contact.html" class="hover:text-cream">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-mono text-xs uppercase tracking-widest text-gold mb-4">Hours</p>
+      <ul class="space-y-2 text-sm text-cream/70 font-mono">
+        <li class="flex justify-between gap-6"><span>Mon – Sat</span><span>10am – 11pm</span></li>
+        <li class="flex justify-between gap-6"><span>Sunday</span><span>11am – 10pm</span></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-mono text-xs uppercase tracking-widest text-gold mb-4">Visit</p>
+      <p class="text-sm text-cream/70 leading-relaxed">House 0012, Parshuram Chowk,<br>Bahmindih, Champa Locality,<br>Janjgir, Chhattisgarh</p>
+      <p class="text-sm text-cream/70 mt-3">+91 78040 01554</p>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-6 mt-16 pt-6 border-t border-cream/10 flex flex-col sm:flex-row justify-between gap-3 text-xs text-cream/40 font-mono">
+    <p>&copy; 2026 Swadam Cafe. All rights reserved.</p>
+    <p>Parshuram Chowk, Janjgir</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
